@@ -3,10 +3,12 @@ import { useState } from "react";
 
 export default function CTABanner() {
   const [submitted, setSubmitted] = useState(false);
+  const [email, setEmail] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const handleSubmit = () => {
+    if (email.includes("@") && email.includes(".")) {
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -21,10 +23,10 @@ export default function CTABanner() {
         >
           {/* Inner top glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-64 bg-[radial-gradient(ellipse_at_top,rgba(249,115,22,0.15),transparent_70%)] pointer-events-none" />
-          
+
           {/* Top edge gradient line */}
           <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-          
+
           {/* Background large centered glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.12),transparent_70%)] blur-2xl pointer-events-none" />
 
@@ -59,22 +61,23 @@ export default function CTABanner() {
               className="w-full max-w-md"
             >
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     type="email"
                     placeholder="Enter your email"
-                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     className="flex-1 bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-white/30 focus:outline-none focus:border-orange-500/50 transition-colors"
                   />
                   <motion.button
                     whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.98 }}
-                    type="submit"
+                    onClick={handleSubmit}
                     className="bg-orange-500 hover:bg-orange-400 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-orange-500/25 transition-all whitespace-nowrap"
                   >
                     Get early access
                   </motion.button>
-                </form>
+                </div>
               ) : (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -84,7 +87,7 @@ export default function CTABanner() {
                   <span className="text-green-400 text-xl">✓</span> You're on the list — we'll be in touch soon!
                 </motion.div>
               )}
-              
+
               <p className="text-white/30 text-xs mt-4">
                 No spam. No credit card. Unsubscribe anytime.
               </p>
